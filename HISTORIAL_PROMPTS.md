@@ -12,7 +12,7 @@ Repositorio: https://github.com/yosef152/transporte-puno
 | Herramienta | Modelo | Uso en el proyecto |
 |---|---|---|
 | ChatGPT (OpenAI) | — | Primera exploración: buscar problemas documentados en la región Puno (Prompt 1) |
-| Claude (Anthropic) | Claude Sonnet 5.5 | Investigación del problema, filtro de problemas, estructura del proyecto y desarrollo de la aplicación (Prompts 2 al 5) |
+| Claude (Anthropic) | Claude Sonnet 5.5 | Investigación del problema, filtro de problemas, estructura del proyecto y desarrollo de la aplicación (Prompts 2 al 9) |
 
 ## 2. Skills utilizados
 
@@ -438,8 +438,46 @@ mandame el md como quedaria y una vista previa
 
 ---
 
-### Prompt 6 — Seguridad
+### Prompt 6 — Cómo se resuelve el problema, diseño, fotos y calendario (Claude) — Héctor, 3:35 pm
 
 ````text
-(pendiente: pegar aquí el prompt de seguridad)
+como estamos resolviendo el problema ... datos de senhami que mide el del lago ... desperdiciando mucho espacio en web ... faltan fotos para fondos ... falta el calendario
 ````
+
+**Resultado:** sección "Cómo responde al problema", diseño ancho, fotos, calendario de 7 días y campo de nivel del lago.
+
+---
+
+### Prompt 7 — Datos del muelle Enafer de Puno (Claude) — Héctor, 3:40 pm
+
+````text
+estos son los datos del muelle enafer de Puno
+````
+
+(Adjuntó 56 CSV horarios, abr 2022 a nov 2026.)
+
+**Resultado:** `data/enafer/`, `data/generar-nivel-enafer.py`, `js/data/nivel-enafer.js` y `js/pages/nivel-lago.js` (gráfico en el panel del embarcadero). Umbrales del aviso pasados a la escala de la regla del muelle.
+
+---
+
+### Prompt 8 — Pruebas de seguridad y pagos (Claude) — Héctor, 3:56 pm
+
+````text
+ahora vamos a lo que son pruebas de seguridad. las contraseñas deben ser seguras para los respectivos pagos. por el momento se podra pagar con yape ... tambien una simluacion de pago con targeta ... tiene que cumplir todos requisitos pa cumplir en seguridad
+````
+
+(Adjuntó su QR de Yape.)
+
+**Resultado:** `js/core/seguridad.js` (hash con sal, clave fuerte, bloqueo, validación de tarjeta), pago con Yape y con tarjeta simulada en `js/pages/compra.js`, `docs/SEGURIDAD.md`.
+
+---
+
+### Prompt 9 — Quitar accesos de demo y reforzar seguridad (Claude) — Héctor, 3:59 pm
+
+````text
+tambien debe de desaparecer el ingreso de muelle cliente y admin del login ... probablemente intenten de todo para romper la seguridad
+````
+
+(Adjuntó la rúbrica: repositorio, funcionalidad, creatividad, calidad técnica, proyecto publicado, uso de IA, sustentación.)
+
+**Resultado:** sin botones de demo en el login; contraseñas nuevas, fuera del repositorio, solo sal y hash en el código.
